@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}My Appointments - Appointment Booking System{% endblock %}
+
+{% block content %}
+<h2>My Appointments</h2>
+
+{% if message %}
+<div class="message {% if 'success' in message or 'booked' in message %}success{% else %}error{% endif %}">
+    {{ message }}
+</div>
+{% endif %}
+
+{% if appointments %}
+<table>
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Booked On</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for appointment in appointments %}
+        <tr>
+            <td>{{ appointment.date }}</td>
+            <td>{{ appointment.start_time }} - {{ appointment.end_time }}</td>
+            <td>
+                <span class="status-badge status-{{ appointment.status }}">
+                    {{ appointment.status|upper }}
+                </span>
+            </td>
+            <td>{{ appointment.created_at }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+    <p>You haven't booked any appointments yet.</p>
+    <p><a href="/slots" class="link">Browse available slots</a></p>
+</div>
+{% endif %}
+{% endblock %}

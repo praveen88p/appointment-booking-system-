@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Appointment Booking System{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        {% if user %}
+        <nav>
+            <h1>📅 Appointment System</h1>
+            <ul>
+                <li>Welcome, {{ user.name }}!</li>
+                {% if user.role == "admin" %}
+                    <li><a href="/admin/dashboard">Dashboard</a></li>
+                    <li><a href="/admin/slots">Manage Slots</a></li>
+                    <li><a href="/admin/appointments">Appointments</a></li>
+                {% else %}
+                    <li><a href="/slots">Available Slots</a></li>
+                    <li><a href="/my-appointments">My Appointments</a></li>
+                {% endif %}
+                <li>
+                    <form action="/logout" method="post">
+                        <button type="submit">Logout</button>
+                    </form>
+                </li>
+            </ul>
+        </nav>
+        {% endif %}
+        
+        <div class="content">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</body>
+</html>

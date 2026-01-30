@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Appointment Booking System{% endblock %}
+
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>{{ stats.total_slots }}</h3>
+        <p>Total Slots</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>{{ stats.active_slots }}</h3>
+        <p>Active Slots</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>{{ stats.pending_appointments }}</h3>
+        <p>Pending Appointments</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>{{ stats.approved_appointments }}</h3>
+        <p>Approved Appointments</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>{{ stats.total_appointments }}</h3>
+        <p>Total Appointments</p>
+    </div>
+</div>
+
+<div style="display: flex; gap: 1rem; margin-top: 2rem;">
+    <a href="/admin/slots" class="btn">Manage Slots</a>
+    <a href="/admin/appointments" class="btn btn-secondary">View Appointments</a>
+</div>
+{% endblock %}

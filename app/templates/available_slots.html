@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Available Slots - Appointment Booking System{% endblock %}
+
+{% block content %}
+<h2>Available Time Slots</h2>
+
+{% if message %}
+<div class="message {% if 'success' in message or 'booked' in message %}success{% else %}error{% endif %}">
+    {{ message }}
+</div>
+{% endif %}
+
+{% if slots %}
+<table>
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for slot in slots %}
+        <tr>
+            <td>{{ slot.date_str }}</td>
+            <td>{{ slot.start_time_str }}</td>
+            <td>{{ slot.end_time_str }}</td>
+            <td>
+                <form action="/book/{{ slot._id }}" method="post" style="display: inline;">
+                    <button type="submit" class="btn btn-small btn-success">Book</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+    <p>No available slots at the moment.</p>
+    <p>Please check back later!</p>
+</div>
+{% endif %}
+{% endblock %}

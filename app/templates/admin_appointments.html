@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Appointments - Appointment Booking System{% endblock %}
+
+{% block content %}
+<h2>Manage Appointments</h2>
+
+{% if message %}
+<div class="message success">{{ message }}</div>
+{% endif %}
+
+{% if error %}
+<div class="message error">{{ error }}</div>
+{% endif %}
+
+{% if appointments %}
+<table>
+    <thead>
+        <tr>
+            <th>User</th>
+            <th>Email</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Booked On</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for appointment in appointments %}
+        <tr>
+            <td>{{ appointment.user_name }}</td>
+            <td>{{ appointment.user_email }}</td>
+            <td>{{ appointment.date }}</td>
+            <td>{{ appointment.start_time }} - {{ appointment.end_time }}</td>
+            <td>
+                <span class="status-badge status-{{ appointment.status }}">
+                    {{ appointment.status|upper }}
+                </span>
+            </td>
+            <td>{{ appointment.created_at }}</td>
+            <td>
+                {% if appointment.status == "pending" %}
+                <div class="action-buttons">
+                    <form action="/admin/appointments/{{ appointment._id }}/approve" method="post">
+                        <button type="submit" class="btn btn-small btn-success">Approve</button>
+                    </form>
+                    <form action="/admin/appointments/{{ appointment._id }}/reject" method="post">
+                        <button type="submit" class="btn btn-small btn-danger">Reject</button>
+                    </form>
+                </div>
+                {% else %}
+                <span style="color: #6c757d;">-</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+    <p>No appointments yet.</p>
+</div>
+{% endif %}
+{% endblock %}

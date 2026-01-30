@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}{% if slot %}Edit Slot{% else %}Create Slot{% endif %} - Appointment Booking System{% endblock %}
+
+{% block content %}
+<h2>{% if slot %}Edit Slot{% else %}Create New Slot{% endif %}</h2>
+
+{% if error %}
+<div class="message error">{{ error }}</div>
+{% endif %}
+
+<div class="form-container">
+    <form action="{% if slot %}/admin/slots/{{ slot._id }}/edit{% else %}/admin/slots/new{% endif %}" method="post">
+        <div class="form-group">
+            <label for="slot_date">Date</label>
+            <input type="date" id="slot_date" name="slot_date" value="{% if slot %}{{ slot.date }}{% endif %}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="start_time">Start Time</label>
+            <input type="time" id="start_time" name="start_time" value="{% if slot %}{{ slot.start_time }}{% endif %}"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="end_time">End Time</label>
+            <input type="time" id="end_time" name="end_time" value="{% if slot %}{{ slot.end_time }}{% endif %}"
+                required>
+        </div>
+
+        <div class="form-group checkbox-group">
+            <input type="checkbox" id="is_active" name="is_active" {% if not slot or slot.is_active %}checked{% endif
+                %}>
+            <label for="is_active">Active (available for booking)</label>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+            <button type="submit">{% if slot %}Update Slot{% else %}Create Slot{% endif %}</button>
+            <a href="/admin/slots" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
